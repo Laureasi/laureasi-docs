@@ -126,13 +126,16 @@ Nelle prevalutazioni gli uffici contano certificazioni ed esperienza di lavoro (
 > ☐ Certificazione di inglese B2 o superiore
 > ☐ Certificazione EIPASS (7 moduli o Progressive)
 > ☐ Esperienza di lavoro nel settore in cui vuoi laurearti → ○ meno di 2 anni ○ 2 anni o più
+> ☐ Servizio nelle Forze armate o dell’ordine
 
-Le risposte arrivano a `/simulate` in `extras` (`englishB2`, `computerCert`, `workYears`: `lt2` / `gte2`) e restano sul lead in `metadata.extras`.
+Le risposte arrivano a `/simulate` in `extras` (`englishB2`, `computerCert`, `workYears`: `lt2` / `gte2`, `armedForces`) e restano sul lead in `metadata.extras`.
 
 - **Certificazioni**: come l’“Esonero” delle prevalutazioni, ognuna convalida per intero **una sola** idoneità della stessa competenza (“Lingua inglese”, “Idoneità informatica”, “Abilità informatiche e telematiche”) fino a **6 CFU**. Una materia di lingua più grande, come “Lingua inglese 1” da 12 CFU di un corso di lingue, è di contenuto e la certificazione non la copre. Un piano senza quelle idoneità, come quasi tutte le magistrali, non ne ricava niente. I limiti degli atenei:
   - **inglese**: servono un B2 per le triennali (B1 a San Raffaele) e un C1 per le magistrali (B2 a San Raffaele). La domanda chiede un B2, che quindi non vale per le magistrali fuori da San Raffaele. Gli enti sono quelli accreditati dal D.M. 3889/2012;
   - **informatica**: vale **solo l’EIPASS** (7 moduli per le triennali, Progressive per le magistrali), non l’ECDL. Copre solo un’informatica `INF/01` o un’abilità informatica senza settore, e mai nelle classi L-7, L-8, L-9, L-31, LM-31, LM-66, LM-33 e LM-26.
 - **Esperienza di lavoro**: l’ufficio la mette come “Abilità” su un esame del piano attinente al lavoro (6, 9 o 12 CFU). Non sapendo quale, il motore somma **6 CFU** sotto i due anni e **12** da due anni in su, entro il limite di legge (48 per triennali e cicli unici, 24 per le magistrali) e i CFU che restano nel piano. Ogni 6 CFU c’è un esame da sostenere in meno. I CFU da lavoro (`summary.workCfu`) sono già compresi nei CFU convalidabili e spostano l’anno di iscrizione, ma non decidono curriculum né classifica.
+
+- **Forze armate o dell’ordine** (`armedForces`): solo un segnale per l’ufficio, **la stima non cambia**. Gli esoneri dipendono dall’attestato di servizio e dalle convenzioni dell’ateneo (Polverino: 39 CFU di convenzione Carabinieri a Mercatorum), troppo variabili per una regola. La spunta compare nel riepilogo del lead (“Dichiara anche”) e nelle note del CRM.
 
 L’esperienza letta nel documento (`documentWorkExperience`) resta separata e non si somma.
 
