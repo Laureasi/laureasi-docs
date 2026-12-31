@@ -61,13 +61,15 @@ Ogni form del sito crea un lead nel CMS. Il webhook parte alla creazione e n8n s
 | `contatti` | Pagina **Contatti** | 3 |
 | `richiedi_informazioni` | Pulsante **Richiedi informazioni** su schede laurea, master, corso e ateneo | 3 |
 | `piano_di_studi` | **Richiedi il piano di studi** sulla scheda laurea, se il piano è ancora vuoto | 4 |
-| `segnalazione_inesattezza` | **Segnala un'inesattezza** in fondo alle schede | 5 |
+| `segnalazione_inesattezza` | **Segnala un'inesattezza** in fondo alle schede; **Non sei soddisfatto dei risultati?** nei risultati del quiz | 5 |
 
 Sulle schede percorso il form porta anche `entity_id` e `university_id`, così Aurora riceve corso e ateneo.
 
 ## Cosa viene inviato
 
 Il payload include i dati del lead (nome, email, telefono, provincia, fonte, UTM, metadati) e, per il quiz, le informazioni collegate al risultato.
+
+Il telefono è obbligatorio nelle richieste di contatto, ma può essere vuoto, per esempio nelle segnalazioni dalle schede: il workflow deve accettare un lead senza numero. Vedi [Dati obbligatori](/admin/leads#dati-obbligatori).
 
 Nome e cognome arrivano separati in `lead.first_name` e `lead.last_name`; `lead.full_name` resta la loro unione. Usa i campi separati per il contatto in CRM e torna a dividere `full_name` solo se mancano (lead creati prima della separazione). `quiz.contact.nome` resta il nome intero.
 
